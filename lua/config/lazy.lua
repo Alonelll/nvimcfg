@@ -17,9 +17,10 @@ require("lazy").setup({
       "LazyVim/LazyVim",
       import = "lazyvim.plugins",
       opts = {
-        colorscheme = "rose-pine",
+        colorscheme = "cendre",
+        -- colorscheme = "rose-pine",
         -- colorscheme = "kanagawa",
-        -- colorscheme = "bamboo",
+        -- colorscheme = "kanso",
         news = {
           lazyvim = true,
           neovim = true,

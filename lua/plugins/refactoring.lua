@@ -21,13 +21,15 @@ return {
   -- Refactoring tool
   {
     "ThePrimeagen/refactoring.nvim",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-treesitter/nvim-treesitter",
+    },
     keys = {
       {
         "<leader>r",
         function()
-          require("refactoring").select_refactor({
-            show_success_message = true,
-          })
+          require("refactoring").select_refactor()
         end,
         mode = "v",
         noremap = true,
@@ -36,6 +38,8 @@ return {
         desc = "Select refactor",
       },
     },
-    opts = {},
+    opts = {
+      show_success_message = true,
+    },
   },
 }

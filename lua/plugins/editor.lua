@@ -165,9 +165,16 @@ return {
   },
   {
     "folke/todo-comments.nvim",
-    cmd = { "TodoTrouble", "TodoTelescope" },
-    event = "LazyFile",
-    opts = {},
+    dependencies = { "nvim-lua/plenary.nvim" },
+    event = "LazyFile", -- nicht mehr nur cmd!
+    opts = {
+      signs = true,
+      highlight = {
+        enabled = true,
+        keyword = "wide",
+        after = "fg",
+      },
+    },
   -- stylua: ignore
   keys = {
     { "]t", function() require("todo-comments").jump_next() end, desc = "Next Todo Comment" },
@@ -177,6 +184,20 @@ return {
     { "<leader>st", "<cmd>TodoTelescope<cr>", desc = "Todo" },
     { "<leader>sT", "<cmd>TodoTelescope keywords=TODO,FIX,FIXME<cr>", desc = "Todo/Fix/Fixme" },
   },
+    {
+      "not-manu/filemention.nvim",
+      event = "InsertEnter",
+      opts = {
+        trigger = "@",
+        root = "git",
+        respect_gitignore = true,
+        include_hidden = false,
+        format = "bare",
+        filetypes = { "markdown", "text", "gitcommit" },
+        max_items = 500,
+        finder = "auto",
+      },
+    },
   },
   -- {
   --   "folke/edgy.nvim",

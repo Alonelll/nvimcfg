@@ -21,6 +21,15 @@ return {
   {
     "nvimdev/dashboard-nvim",
     enabled = true,
+    init = function()
+      -- mini.animate draws a cursor trail when j/k jump between dashboard items
+      vim.api.nvim_create_autocmd("FileType", {
+        pattern = "dashboard",
+        callback = function(ev)
+          vim.b[ev.buf].minianimate_disable = true
+        end,
+      })
+    end,
     opts = function()
       local logo = [[
   _   _  ______ __      __ ______  _____       _____  _____ __      __ ______     _    _  _____  
@@ -32,7 +41,37 @@ return {
   ]]
 
       logo = string.rep("\n", 8) .. logo .. "\n\n"
-
+      -- local opts = {
+      --   theme = "hyper",
+      --   config = {
+      --     week_header = {
+      --       enable = true,
+      --     },
+      --     shortcut = {
+      --       { desc = "󰊳 Update", group = "@property", action = "Lazy update", key = "u" },
+      --       {
+      --         icon = " ",
+      --         icon_hl = "@variable",
+      --         desc = "Files",
+      --         group = "Label",
+      --         action = "Telescope find_files",
+      --         key = "f",
+      --       },
+      --       {
+      --         desc = " Apps",
+      --         group = "DiagnosticHint",
+      --         action = "Telescope app",
+      --         key = "a",
+      --       },
+      --       {
+      --         desc = " dotfiles",
+      --         group = "Number",
+      --         action = "Telescope dotfiles",
+      --         key = "d",
+      --       },
+      --     },
+      --   },
+      -- }
       local opts = {
         theme = "doom",
         hide = {
@@ -246,7 +285,7 @@ return {
       {
 
         "<leader>d",
-        "<cmd>NvimTreeClose<cr><cmd>tabnew<cr><bar><bar><cmd>DBUI<cr>",
+        "<cmd>Neotree close<cr><cmd>tabnew<cr><bar><bar><cmd>DBUI<cr>",
       },
     },
   },
@@ -286,7 +325,7 @@ return {
           },
         },
         window = {
-          position = "left",
+          position = "float",
           width = 50,
           mappings = {
             ["t"] = "open_tabnew",
@@ -298,76 +337,37 @@ return {
         log_level = "info",
         log_to_file = true,
       })
-
-      -- if vim.fn.argc(-1) == 0 then
-      --   vim.defer_fn(function()
-      --     vim.cmd("Neotree show")
-      --   end, 50)
-      -- end
     end,
   },
-  -- {
-  --   "nvim-tree/nvim-tree.lua",
-  --   config = function()
-  --     require("nvim-tree").setup({
-  --       on_attach = function(bufnr)
-  --         local api = require("nvim-tree.api")
-  --
-  --         local function opts(desc)
-  --           return {
-  --             desc = "nvim-tree: " .. desc,
-  --             buffer = bufnr,
-  --             noremap = true,
-  --             silent = true,
-  --             nowait = true,
-  --           }
-  --         end
-  --
-  --         -- default mappings
-  --         api.config.mappings.default_on_attach(bufnr)
-  --
-  --         -- custom mappings
-  --         vim.keymap.set("n", "t", api.node.open.tab, opts("Tab"))
-  --       end,
-  --       actions = {
-  --         open_file = {
-  --           quit_on_open = true,
-  --         },
-  --       },
-  --       sort = {
-  --         sorter = "case_sensitive",
-  --       },
-  --       view = {
-  --         adaptive_size = true,
-  --         width = 30,
-  --         relativenumber = true,
-  --       },
-  --       renderer = {
-  --         group_empty = true,
-  --       },
-  --       filters = {
-  --         dotfiles = true,
-  --         custom = {
-  --           "node_modules/.*",
-  --         },
-  --       },
-  --       log = {
-  --         enable = true,
-  --         truncate = true,
-  --         types = {
-  --           diagnostics = true,
-  --           git = true,
-  --           profile = true,
-  --           watcher = true,
-  --         },
-  --       },
-  --     })
-  --
-  --     -- if vim.fn.argc(-1) == 0 then
-  --     --   vim.cmd("NvimTreeFocus")
-  --     -- end
-  --   end,
-  -- },
+  {
+    "antosha417/nvim-lsp-file-operations",
+    dependencies = {
+      "nvim-lua/plenary.nvim",
+      "nvim-neo-tree/neo-tree.nvim", -- makes sure that this loads after Neo-tree.
+    },
+    config = function()
+      require("lsp-file-operations").setup()
+    end,
+  },
+  {
+    "s1n7ax/nvim-window-picker",
+    version = "2.*",
+    config = function()
+      require("window-picker").setup({
+        filter_rules = {
+          include_current_win = false,
+          autoselect_one = true,
+          -- filter using buffer options
+          bo = {
+            -- if the file type is one of following, the window will be ignored
+            filetype = { "neo-tree", "neo-tree-popup", "notify" },
+            -- if the buffer type is one of following, the window will be ignored
+            buftype = { "terminal", "quickfix" },
+          },
+        },
+      })
+    end,
+  },
   {
     "folke/snacks.nvim",
     enabled = true,

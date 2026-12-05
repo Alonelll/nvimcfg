@@ -1,4 +1,3 @@
--- colorscheme.lua
 vim.g.colorscheme_transparent = false
 
 -- function ColorMyPencils(color)
@@ -130,7 +129,7 @@ vim.g.colorscheme_transparent = false
 --     require("kanso").setup({
 --       theme = "mist",
 --       terminal_colors = true,
---       transparent = false,
+--       transparent = true,
 --     })
 --     -- Colorscheme aktivieren
 --     vim.cmd.colorscheme("kanso")
@@ -151,39 +150,39 @@ vim.g.colorscheme_transparent = false
 --   end,
 -- }
 --
-return {
-  {
-    "rose-pine/neovim",
-    name = "rose-pine",
-    config = function()
-      require("rose-pine").setup({
-        disable_background = not vim.g.colorscheme_transparent == false,
-        dim_inactive_windows = false,
-        styles = {
-          transparency = vim.g.colorscheme_transparent,
-        },
-      })
-
-      vim.o.background = "dark"
-      vim.cmd("colorscheme rose-pine")
-
-      vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter" }, {
-        callback = function()
-          if not vim.g.colorscheme_transparent then
-            vim.api.nvim_set_hl(0, "Normal", { bg = "#000000" })
-            vim.api.nvim_set_hl(0, "NormalNC", { bg = "#000000" })
-            vim.api.nvim_set_hl(0, "SignColumn", { bg = "#000000" })
-            vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = "#000000" })
-            vim.api.nvim_set_hl(0, "LineNr", { bg = "#000000" })
-            vim.api.nvim_set_hl(0, "FoldColumn", { bg = "#000000" })
-            vim.api.nvim_set_hl(0, "NormalFloat", { bg = "#000000" })
-            vim.api.nvim_set_hl(0, "WinSeparator", { bg = "#000000" })
-          end
-        end,
-      })
-    end,
-  },
-}
+-- return {
+--   {
+--     "rose-pine/neovim",
+--     name = "rose-pine",
+--     config = function()
+--       require("rose-pine").setup({
+--         disable_background = not vim.g.colorscheme_transparent == false,
+--         dim_inactive_windows = false,
+--         styles = {
+--           transparency = vim.g.colorscheme_transparent,
+--         },
+--       })
+--
+--       -- vim.o.background = "dark"
+--       vim.cmd("colorscheme rose-pine")
+--
+--       vim.api.nvim_create_autocmd({ "BufEnter", "WinEnter" }, {
+--         callback = function()
+--           if not vim.g.colorscheme_transparent then
+--             vim.api.nvim_set_hl(0, "Normal", { bg = "#000000" })
+--             vim.api.nvim_set_hl(0, "NormalNC", { bg = "#000000" })
+--             vim.api.nvim_set_hl(0, "SignColumn", { bg = "#000000" })
+--             vim.api.nvim_set_hl(0, "EndOfBuffer", { bg = "#000000" })
+--             vim.api.nvim_set_hl(0, "LineNr", { bg = "#000000" })
+--             vim.api.nvim_set_hl(0, "FoldColumn", { bg = "#000000" })
+--             vim.api.nvim_set_hl(0, "NormalFloat", { bg = "#000000" })
+--             vim.api.nvim_set_hl(0, "WinSeparator", { bg = "#000000" })
+--           end
+--         end,
+--       })
+--     end,
+--   },
+-- }
 --
 --
 --
@@ -265,3 +264,18 @@ return {
 --     end,
 --   },
 -- }
+--
+return {
+  {
+    "Aejkatappaja/cendre",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      require("cendre").setup({
+        background = "hard", -- "hard" | "medium" | "soft"
+        italic = false,
+        transparent = vim.g.colorscheme_transparent,
+      })
+    end,
+  },
+}

@@ -4,18 +4,18 @@ return {
     local LazyVim = require("lazyvim.util")
     opts.options = opts.options or {}
     opts.options.theme = function()
-      local theme = require("lualine.themes.rose-pine")
+      local theme = require("lualine.themes.cendre")
 
       -- 🔥 kompletter schwarzer Hintergrund
-      for _, mode in pairs(theme) do
-        if type(mode) == "table" then
-          for _, section in pairs(mode) do
-            if section.bg then
-              section.bg = "#000000"
-            end
-          end
-        end
-      end
+      -- for _, mode in pairs(theme) do
+      --   if type(mode) == "table" then
+      --     for _, section in pairs(mode) do
+      --       if section.bg then
+      --         section.bg = "#000000"
+      --       end
+      --     end
+      --   end
+      -- end
 
       return theme
     end

@@ -13,7 +13,7 @@ return {
         "pyright",
         "ruff",
         "ruff-lsp",
-        "angular-language-server", -- <-- Angular LSP hinzufügen
+        "angular-language-server",
         "clang-format",
         "codelldb",
       })
