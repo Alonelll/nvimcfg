@@ -240,17 +240,17 @@ return {
 --   },
 -- }
 --
-return {
-  {
-    "Aejkatappaja/cendre",
-    lazy = false,
-    priority = 1000,
-    config = function()
-      require("cendre").setup({
-        background = "hard", -- "hard" | "medium" | "soft"
-        italic = false,
-        transparent = vim.g.colorscheme_transparent,
-      })
-    end,
-  },
-}
+-- return {
+--   {
+--     "Aejkatappaja/cendre",
+--     lazy = false,
+--     priority = 1000,
+--     config = function()
+--       require("cendre").setup({
+--         background = "hard", -- "hard" | "medium" | "soft"
+--         italic = false,
+--         transparent = vim.g.colorscheme_transparent,
+--       })
+--     end,
+--   },
+-- }

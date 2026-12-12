@@ -163,40 +163,19 @@ return {
       })
     end,
   },
+  -- todo-comments.nvim is configured in lua/plugins/todo-comments.lua
   {
-    "folke/todo-comments.nvim",
-    dependencies = { "nvim-lua/plenary.nvim" },
-    event = "LazyFile", -- nicht mehr nur cmd!
+    "not-manu/filemention.nvim",
+    event = "InsertEnter",
     opts = {
-      signs = true,
-      highlight = {
-        enabled = true,
-        keyword = "wide",
-        after = "fg",
-      },
-    },
-  -- stylua: ignore
-  keys = {
-    { "]t", function() require("todo-comments").jump_next() end, desc = "Next Todo Comment" },
-    { "[t", function() require("todo-comments").jump_prev() end, desc = "Previous Todo Comment" },
-    { "<leader>xt", "<cmd>Trouble todo toggle<cr>", desc = "Todo (Trouble)" },
-    { "<leader>xT", "<cmd>Trouble todo toggle filter = {tag = {TODO,FIX,FIXME}}<cr>", desc = "Todo/Fix/Fixme (Trouble)" },
-    { "<leader>st", "<cmd>TodoTelescope<cr>", desc = "Todo" },
-    { "<leader>sT", "<cmd>TodoTelescope keywords=TODO,FIX,FIXME<cr>", desc = "Todo/Fix/Fixme" },
-  },
-    {
-      "not-manu/filemention.nvim",
-      event = "InsertEnter",
-      opts = {
-        trigger = "@",
-        root = "git",
-        respect_gitignore = true,
-        include_hidden = false,
-        format = "bare",
-        filetypes = { "markdown", "text", "gitcommit" },
-        max_items = 500,
-        finder = "auto",
-      },
+      trigger = "@",
+      root = "git",
+      respect_gitignore = true,
+      include_hidden = false,
+      format = "bare",
+      filetypes = { "markdown", "text", "gitcommit" },
+      max_items = 500,
+      finder = "auto",
     },
   },
   -- {

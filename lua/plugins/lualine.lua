@@ -4,8 +4,8 @@ return {
     local LazyVim = require("lazyvim.util")
     opts.options = opts.options or {}
     opts.options.theme = function()
-      local theme = require("lualine.themes.cendre")
       local theme = require("lualine.themes.gruvbox")
+      -- local theme = require("lualine.themes.cendre")
 
       -- 🔥 kompletter schwarzer Hintergrund
       -- for _, mode in pairs(theme) do
