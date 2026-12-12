@@ -23,46 +23,19 @@ vim.g.colorscheme_transparent = false
 --   end,
 -- }
 
--- return {
---   "ellisonleao/gruvbox.nvim",
---   lazy = false,
---   priority = 1000,
---   config = function()
---     require("gruvbox").setup({
---       terminal_colors = true,
---       transparent_mode = false,
---       overrides = {
---         Normal       = { bg = "#000000" },
---         NormalNC     = { bg = "#000000" },
---         SignColumn   = { bg = "#000000" },
---         EndOfBuffer  = { bg = "#000000" },
---         LineNr       = { bg = "#000000" },
---         FoldColumn   = { bg = "#000000" },
---         NormalFloat  = { bg = "#000000" },
---         FloatBorder  = { bg = "#000000" },
---         WinSeparator = { bg = "#000000", fg = "#3c3836" },
---       },
---     })
---
---     vim.cmd.colorscheme("gruvbox")
---
---     -- Nochmal erzwingen nach colorscheme
---     vim.api.nvim_create_autocmd("ColorScheme", {
---       pattern = "*",
---       callback = function()
---         local hl = vim.api.nvim_set_hl
---         hl(0, "Normal",      { bg = "#000000" })
---         hl(0, "NormalNC",    { bg = "#000000" })
---         hl(0, "SignColumn",  { bg = "#000000" })
---         hl(0, "EndOfBuffer", { bg = "#000000" })
---         hl(0, "LineNr",      { bg = "#000000" })
---         hl(0, "FoldColumn",  { bg = "#000000" })
---         hl(0, "NormalFloat", { bg = "#000000" })
---         hl(0, "WinSeparator",{ bg = "#000000", fg = "#3c3836" })
---       end,
---     })
---   end,
--- }
+return {
+  "ellisonleao/gruvbox.nvim",
+  lazy = false,
+  priority = 1000,
+  config = function()
+    require("gruvbox").setup({
+      terminal_colors = true,
+      transparent_mode = true,
+    })
+
+    vim.cmd.colorscheme("gruvbox")
+  end,
+}
 --
 -- local user_ayu = {}
 -- --- Example visual select colors
@@ -185,6 +158,8 @@ vim.g.colorscheme_transparent = false
 -- }
 --
 --
+-- colorscheme.lua
+-- vim.g.colorscheme_transparent = true
 --
 -- return {
 --   {

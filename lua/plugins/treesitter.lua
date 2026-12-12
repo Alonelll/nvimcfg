@@ -31,6 +31,7 @@ return {
         "vimdoc",
         "xml",
         "yaml",
+        "dart",
       },
       query_linter = {
         enable = true,

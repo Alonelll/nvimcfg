@@ -5,6 +5,7 @@ return {
     opts.options = opts.options or {}
     opts.options.theme = function()
       local theme = require("lualine.themes.cendre")
+      local theme = require("lualine.themes.gruvbox")
 
       -- 🔥 kompletter schwarzer Hintergrund
       -- for _, mode in pairs(theme) do

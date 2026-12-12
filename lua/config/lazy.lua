@@ -21,6 +21,9 @@ require("lazy").setup({
         -- colorscheme = "rose-pine",
         -- colorscheme = "kanagawa",
         -- colorscheme = "kanso",
+        colorscheme = "gruvbox",
+        -- colorscheme = "kanagawa",
+        -- colorscheme = "bamboo",
         news = {
           lazyvim = true,
           neovim = true,

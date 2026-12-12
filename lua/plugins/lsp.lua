@@ -89,6 +89,11 @@ return {
         },
 
         pyright = {
+          capabilities = vim.tbl_deep_extend(
+            "force",
+            vim.lsp.protocol.make_client_capabilities(),
+            { general = { positionEncodings = { "utf-8" } } }
+          ),
           settings = {
             python = {
               analysis = {
@@ -99,14 +104,13 @@ return {
             },
           },
         },
-
-        ruff_lsp = {
-          cmd = { "ruff-lsp" },
-          init_options = {
-            settings = { args = {} },
-          },
+        ruff = {
+          capabilities = vim.tbl_deep_extend(
+            "force",
+            vim.lsp.protocol.make_client_capabilities(),
+            { general = { positionEncodings = { "utf-8" } } }
+          ),
         },
-
         setup = {},
       },
     },

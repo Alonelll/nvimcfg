@@ -81,6 +81,24 @@ return {
       vim.keymap.set("n", "<leader>du", function()
         dapui.toggle()
       end, opts)
+
+      -- Flutter / Dart DAP
+      dap.adapters.dart = {
+        type = "executable",
+        command = "flutter",
+        args = { "debug_adapter" },
+      }
+
+      dap.configurations.dart = {
+        {
+          type = "dart",
+          request = "launch",
+          name = "Launch Flutter",
+          program = "${workspaceFolder}/lib/main.dart",
+          cwd = "${workspaceFolder}",
+          toolArgs = { "-d", "all" },
+        },
+      }
     end,
   },
 }
